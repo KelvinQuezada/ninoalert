@@ -1,0 +1,136 @@
+:root {
+  font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, system-ui, sans-serif;
+  color-scheme: light;
+  --navy: #0b2a4a;
+  --navy-soft: #123f6b;
+  --sky: #0ea5e9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #f3f7fc;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c7d6e7;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9db5cd;
+}
+
+/* ---------- Leaflet ---------- */
+.leaflet-container {
+  font-family: inherit;
+  border-radius: 16px;
+  background: #dcebf7;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: 0 18px 45px rgba(11, 42, 74, 0.22);
+}
+
+.leaflet-popup-content {
+  margin: 14px 16px;
+  line-height: 1.45;
+}
+
+.leaflet-popup-content p {
+  margin: 6px 0;
+}
+
+.leaflet-control-zoom a {
+  color: #0b2a4a !important;
+}
+
+.mapa-marcador {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 12px rgba(11, 42, 74, 0.35);
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.pulso-riesgo {
+  animation: pulso 1.8s infinite;
+}
+
+@keyframes pulso {
+  0% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(220, 38, 38, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+  }
+}
+
+/* ---------- Chat ---------- */
+.md-lite p {
+  margin: 0 0 8px;
+}
+.md-lite p:last-child {
+  margin-bottom: 0;
+}
+.md-lite ul {
+  margin: 6px 0 10px;
+  padding-left: 20px;
+}
+.md-lite li {
+  margin-bottom: 4px;
+}
+.md-lite strong {
+  font-weight: 800;
+}
+
+.chat-scroll {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+/* ---------- Animaciones ---------- */
+.fade-in {
+  animation: fadeIn 0.35s ease both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

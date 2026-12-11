@@ -1,0 +1,69 @@
+version: '3.9'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ninoalert-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-ninoalert_db}
+      POSTGRES_USER: ${POSTGRES_USER:-ninoalert}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ninoalert_demo}
+      TZ: America/Guayaquil
+    ports:
+      - '5432:5432'
+    volumes:
+      - ninoalert_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-ninoalert} -d ${POSTGRES_DB:-ninoalert_db}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ninoalert-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-ninoalert}:${POSTGRES_PASSWORD:-ninoalert_demo}@db:5432/${POSTGRES_DB:-ninoalert_db}
+      PGSSL: 'false'
+      JWT_SECRET: ${JWT_SECRET:-cambia-este-secreto-por-uno-aleatorio-de-64-caracteres}
+      JWT_EXPIRES_IN: 8h
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080,http://localhost:5173}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:4000}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+      DEMO_EXPOSE_RESET_TOKEN: ${DEMO_EXPOSE_RESET_TOKEN:-true}
+      IOT_SIM_AUTO: ${IOT_SIM_AUTO:-false}
+      IOT_SIM_INTERVAL_MS: ${IOT_SIM_INTERVAL_MS:-60000}
+    ports:
+      - '4000:4000'
+    volumes:
+      - ninoalert_uploads:/app/uploads
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: /api
+        VITE_SOCKET_URL: /
+    container_name: ninoalert-web
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - '8080:80'
+
+volumes:
+  ninoalert_pgdata:
+  ninoalert_uploads:
