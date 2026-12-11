@@ -58,8 +58,6 @@ services:
   - type: web
     name: ninoalert-web
     runtime: static
-    plan: free
-    region: oregon
     rootDir: frontend
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
